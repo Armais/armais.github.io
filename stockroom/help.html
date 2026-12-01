@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to use Stockroom</title>
+  <meta name="description" content="How to install, set up and use Stockroom: Inventory Tracker on monday.com boards.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <base target="_blank">
+</head>
+<body>
+  <!-- Shown inside monday.com in an iframe: no site navigation on purpose. -->
+  <main class="wrap narrow">
+    <section>
+      <h1>How to use Stockroom</h1>
+      <p>Stockroom: Inventory Tracker is a board view for monday.com. It turns a board into a simple inventory: one item per product, a quantity on hand, and buttons to receive, ship or count stock. Every change is saved on the board itself.</p>
+      <video controls preload="metadata" width="1440" height="810" poster="img/inventory.webp" src="video.mp4"></video>
+      <p class="caption">A 50-second tour.</p>
+
+      <h2>Before you start</h2>
+      <ul class="ticks">
+        <li>A board with your products as items: one item per product, or per size or color if you track them apart.</li>
+        <li>A Numbers column for the quantity on hand. If the board has none, Stockroom can create it.</li>
+        <li>Optional: a Numbers column for the reorder level, a Text column for the SKU or barcode, a Numbers column for the unit cost and a Status column for the stock status.</li>
+        <li>You need to be a member or an admin of the board. Viewers see a message instead of the stock list.</li>
+      </ul>
+
+      <h2>Install</h2>
+      <ol class="steps">
+        <li>Install Stockroom from the monday.com apps marketplace.</li>
+        <li>Open the board that holds your products.</li>
+        <li>Click <b>+</b> next to the board views, choose <b>Apps</b> and then <b>Stockroom</b>.</li>
+      </ol>
+
+      <h2>First-time setup</h2>
+      <div class="shot"><img src="img/welcome.webp" width="1200" height="675" alt="Stockroom welcome page with the three setup steps and the column choices"></div>
+      <ol class="steps">
+        <li>Pick the Numbers column that holds the quantity on hand. If the board has no Numbers column, click <b>Create the columns for me</b>.</li>
+        <li>Optionally pick the reorder level, SKU / barcode, unit cost and stock status columns. Stockroom fills these in for you when the column titles make it obvious.</li>
+        <li>Click <b>Start tracking stock</b>.</li>
+      </ol>
+      <p>The settings belong to this view. Change them at any time with <b>Settings</b> at the top of the view.</p>
+
+      <h2>Every day</h2>
+      <div class="shot"><img src="img/inventory.webp" width="1200" height="675" alt="Stockroom table with totals, a search box, a scan box and + / − buttons on each row"></div>
+      <ul class="ticks">
+        <li><b>Totals</b>: items, units in stock, stock value (with a unit cost column) and how many items are low or out of stock.</li>
+        <li><b>+ and −</b> add or remove one unit.</li>
+        <li><b>Adjust</b> opens a dialog to <b>Receive</b> or <b>Ship / use</b> a quantity, or to <b>Count</b> what is on the shelf and set the stock to that number. You can add a note, such as an order number.</li>
+        <li><b>Scan</b>: click the scan box and scan a barcode with a USB scanner, or type a SKU and press <kbd>Enter</kbd>. Stockroom opens that item.</li>
+        <li><b>Search</b> by item name or SKU.</li>
+        <li>Click <b>Low stock</b> or <b>Out of stock</b> to see just those items. An item is low when its quantity is at or below its reorder level.</li>
+        <li><b>Refresh</b> reloads the board, for example after someone edits a quantity directly on the board.</li>
+      </ul>
+      <div class="shot"><img src="img/adjust.webp" width="1200" height="675" alt="The Adjust dialog with Receive selected, a quantity of 24 and a note"></div>
+      <p>Each change is written to the item's updates, for example <i>Stockroom: Shipped 3 → stock 7 (was 10) · Note: order 1043</i>. Open the item to see its full history. Stock never goes below zero: if you ship more than you have, Stockroom tells you how many are in stock.</p>
+
+      <h2>Low-stock alerts</h2>
+      <div class="shot"><img src="img/low.webp" width="1200" height="675" alt="Stockroom showing only the items with low stock"></div>
+      <p>Choose a Status column as the stock status in the settings. Each time you change stock with Stockroom, it sets that column to <b>In stock</b>, <b>Low stock</b> or <b>Out of stock</b>. Then add a monday.com automation to the board, such as <i>When Stock status changes to Low stock, notify someone</i>.</p>
+      <div class="note">If someone edits a quantity directly on the board, the Status column changes the next time stock is changed with Stockroom.</div>
+
+      <h2>Plans</h2>
+      <p><b>Free</b> works with the first 50 items of a board. <b>Pro</b> removes that limit and adds <b>Export CSV</b>, which downloads the stock list for a spreadsheet. Plans are managed by monday.com: open the view and click <b>See plans</b> or <b>Export CSV (Pro)</b> to upgrade.</p>
+
+      <h2>Questions</h2>
+      <h3>Can I track stock in several places?</h3>
+      <p>Yes. Use one board per warehouse or shop, or add a Stockroom view to each board. Each view has its own settings.</p>
+      <h3>Does it handle decimals?</h3>
+      <p>Yes, for things sold by weight or length, such as 2.5 kg.</p>
+      <h3>Where is my data kept?</h3>
+      <p>On your monday.com board. Stockroom runs in your browser inside monday.com and has no servers of its own.</p>
+
+      <h2>Support</h2>
+      <p>Write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. We reply within two business days.</p>
+    </section>
+  </main>
+</body>
+</html>
