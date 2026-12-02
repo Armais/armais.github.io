@@ -56,6 +56,15 @@
       <div class="shot"><img src="img/adjust.webp" width="1200" height="675" alt="The Adjust dialog with Receive selected, a quantity of 24 and a note"></div>
       <p>Each change is written to the item's updates, for example <i>Stockroom: Shipped 3 → stock 7 (was 10) · Note: order 1043</i>. Open the item to see its full history. Stock never goes below zero: if you ship more than you have, Stockroom tells you how many are in stock.</p>
 
+      <h2>Ask monday sidekick</h2>
+      <p>Stockroom adds a skill to monday sidekick, monday.com's AI assistant, so you can change stock by writing what happened. For example:</p>
+      <ul class="ticks">
+        <li><i>We received 24 ceramic mugs on the Merch stock board, order 1043</i></li>
+        <li><i>Ship 3 grey hoodies from Merch stock</i></li>
+        <li><i>We counted 17 TS-BLK-L on Merch stock</i></li>
+      </ul>
+      <p>Turn it on once: open sidekick on a board, go to <b>Agent Skills</b> and switch on <b>Stockroom</b>. Sidekick shows you the change and asks you to confirm before it runs. Stockroom then finds the item by its name or SKU, updates the stock and the Stock status, and logs the change in the item's updates, marked <i>via sidekick</i>. If several items match, or none, it tells you so instead of guessing. It works on boards where Stockroom is set up.</p>
+
       <h2>Low-stock alerts</h2>
       <div class="shot"><img src="img/low.webp" width="1200" height="675" alt="Stockroom showing only the items with low stock"></div>
       <p>Choose a Status column as the stock status in the settings. Each time you change stock with Stockroom, it sets that column to <b>In stock</b>, <b>Low stock</b> or <b>Out of stock</b>. Then add a monday.com automation to the board, such as <i>When Stock status changes to Low stock, notify someone</i>.</p>
@@ -70,7 +79,7 @@
       <h3>Does it handle decimals?</h3>
       <p>Yes, for things sold by weight or length, such as 2.5 kg.</p>
       <h3>Where is my data kept?</h3>
-      <p>On your monday.com board. Stockroom runs in your browser inside monday.com and has no servers of its own.</p>
+      <p>On your monday.com board. The board view runs in your browser, and sidekick requests are handled by a small Stockroom service hosted by monday.com itself (monday code). Neither keeps a copy of your board data.</p>
 
       <h2>Support</h2>
       <p>Write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. We reply within two business days.</p>
