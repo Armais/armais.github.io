@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Askline privacy policy</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .scroll.wide table { min-width: 560px; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap narrow">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Askline</a>
+      <nav><a href="help.html">User guide</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </header>
+  <main class="wrap narrow legal">
+    <section>
+      <h1>Privacy policy</h1>
+      <p class="small">Askline for Confluence Cloud. Last updated: 31 December 2026.</p>
+
+      <h2>Who we are</h2>
+      <p>Askline is made by LionRoar, Calle Díaz Bravo 16, 31500 Tudela, Navarra, Spain. Contact: <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. In this policy, "we" means LionRoar.</p>
+
+      <h2>The short version</h2>
+      <p>Askline runs on Atlassian Forge, inside Atlassian. We have no servers and no database of our own. Questions, answers, comments and files are kept in your Confluence. Votes, follows, notifications, points and settings are kept in Forge storage, linked to Atlassian account IDs. The app also keeps there <a href="#copies">short copies</a> of what Confluence tells it, such as names and the first words of a question, and asks again when they are old. Nothing leaves Atlassian unless a space administrator connects a chat channel. There are no cookies, analytics or tracking.</p>
+
+      <h2>What the app reads and writes</h2>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Data</th><th>What Askline does with it</th><th>Where it is kept</th></tr>
+        <tr><td>Questions, answers, comments, images and files</td><td>Creates, shows, edits and deletes them when people ask for it.</td><td>In Confluence, as content of the space.</td></tr>
+        <tr><td>Next to each question or answer: its exact tags, the accepted answer and, in imported content, the account ID of its author, its date and who edited it last</td><td>Shows them, and rebuilds the lists from them if needed.</td><td>In Confluence, as a property of that content.</td></tr>
+        <tr><td>The list of questions and answers: content numbers, space, author's account ID, dates, tags and totals; and the title of each question, also word by word</td><td>Sorts, filters and searches.</td><td>Forge storage.</td></tr>
+        <tr><td>Votes and views: account ID, question or answer, and date of the last view</td><td>Counts them, and avoids counting the same person twice.</td><td>Forge storage.</td></tr>
+        <tr><td>Follows and notifications: account IDs, what is followed, who did what and whether it was read</td><td>Tells people what is new.</td><td>Forge storage.</td></tr>
+        <tr><td>Points: account ID and number of questions, answers, votes and accepted answers in each space</td><td>Works out the ranking.</td><td>Forge storage.</td></tr>
+        <tr><td>Tags: name, description and number of questions</td><td>Shows the section Tags.</td><td>Forge storage. Also as labels in Confluence.</td></tr>
+        <tr><td>Audit log: account ID, date, what was done, title of the question or name of the space, and what changed in the settings</td><td>Shows it to site administrators.</td><td>Forge storage.</td></tr>
+        <tr><td>Settings of the site and of each space, and the chat channels: service, name and webhook URL</td><td>Does what they say. The webhook URL is not shown again.</td><td>Forge storage. The URLs, in its encrypted store for secrets.</td></tr>
+        <tr><td>Content of Questions &amp; Answers, by EliteSoft</td><td>Reads it when a site administrator runs the importer, and copies it to new questions and answers in the same space.</td><td>The copy, in Confluence. In Forge storage: which old item became which new one, the author and date of each imported comment, the votes, the points, and the list of problems, which can have titles and file names.</td></tr>
+        <tr><td>Pages with the macro of Questions &amp; Answers</td><td>Reads them when an administrator opens "Macros on pages", and saves the ones they choose with the new macro.</td><td>In Confluence. In Forge storage: page number and type, date, number of macros and version numbers.</td></tr>
+        <tr><td>Names of people and of spaces, first words of questions, and which spaces each person can open</td><td>Shows the lists without asking Confluence for everything each time.</td><td>Forge storage. See <a href="#copies">Short copies</a>.</td></tr>
+        <tr><td>Address of your Confluence site</td><td>Makes the links of the chat messages and of the exports to PDF and Word.</td><td>Forge storage.</td></tr>
+        <tr><td>Drafts</td><td>Keeps what you have not posted yet, with its images if they fit.</td><td>Your browser's local storage.</td></tr>
+      </table></div>
+      <p>The app does not store email addresses. The text of questions, answers and comments is in Confluence. Outside it there are only the first words of each question, in the short copies below. A question of 240 characters or less is there whole.</p>
+      <p>Opening a question, and everything that people write, is asked of Confluence each time, with the permissions of the person using the app. The app acts on its own only to make the lists, to notify, to import, to keep its tags right, and to send the chat messages below. Before that it checks what each person is allowed to see or do.</p>
+
+      <h2 id="copies">Short copies</h2>
+      <p>Atlassian limits how much an app can ask for in an hour. So Askline keeps some of the answers of Confluence in Forge storage, uses them for the time below and then asks again.</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>What</th><th>Used for up to</th><th>If somebody loses access</th></tr>
+        <tr><td>Which spaces each person can open, by account ID</td><td>10 minutes</td><td>The titles of that space stay in their lists for that time at most.</td></tr>
+        <tr><td>Title and first 240 characters of a question. Only of questions without restrictions of their own</td><td>1 hour</td><td>If somebody restricts one question, it stays in the lists for that time at most. It cannot be opened.</td></tr>
+        <tr><td>What each person may do in a space, and whether they administer the site</td><td>7 days</td><td>A button may still be there. Confluence refuses what they try.</td></tr>
+        <tr><td>Names of people</td><td>7 days</td><td>A new name can take that time to show.</td></tr>
+        <tr><td>Key and name of each space with questions. This list is not deleted: names are asked for again when they are old</td><td>7 days</td><td>Nothing changes. It does not say who can open the space.</td></tr>
+        <tr><td>The numbers of the answers a question has, and which of them have no comments</td><td>7 days</td><td>Nothing changes. It only tells the app what to ask for.</td></tr>
+        <tr><td>Which questions and pages are about the same as a question, with the titles and addresses of those pages</td><td>30 days</td><td>Whether they can be seen is checked each time.</td></tr>
+      </table></div>
+
+      <h2 id="chat">What leaves Atlassian</h2>
+      <p>Only the messages to a chat channel, and only if a space administrator connects one. They go to the service that administrator chose, and to no other place: Slack (<code>hooks.slack.com</code>), Google Chat (<code>chat.googleapis.com</code>) or Microsoft Teams (addresses under <code>logic.azure.com</code> and <code>environment.api.powerplatform.com</code>). Forge blocks any other address.</p>
+      <p>For each new question, answer or comment of the kinds the administrator ticked, the message has:</p>
+      <ul class="ticks">
+        <li>The name of the person who wrote it, as shown in Confluence.</li>
+        <li>What they did: asked, answered or commented.</li>
+        <li>The title of the question and a link to it.</li>
+        <li>The name of the space. In Slack and Google Chat, also a link to its questions.</li>
+        <li>In Slack, the date and time.</li>
+      </ul>
+      <p>The text of the question, the answer or the comment is not sent. <b>Send test</b> sends the name of the administrator, a fixed sentence and the space.</p>
+      <p>Everybody in the channel can read the message, even people who cannot open the space. Once sent, it is in your organization's own account of that service, under the terms and the location you have agreed with it. Askline cannot change it or delete it there. To stop it, remove the channel in the settings of the space.</p>
+
+      <h2>Closed accounts</h2>
+      <p>Once a week the app tells Atlassian which account IDs it has stored, as Atlassian requires, to learn which accounts have been closed. For a closed account it deletes the person's votes, views, follows, notifications and points. It also removes their ID from the lists, the audit log and what the importer wrote. Their questions and answers stay, under "Former user", and the totals do not change.</p>
+
+      <h2>Permissions</h2>
+      <p>The app asks for these permissions of Confluence:</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Permission</th><th>What for</th></tr>
+        <tr><td><code>read</code>, <code>write</code>, <code>delete:custom-content</code></td><td>Questions and answers, and reading the old ones when importing</td></tr>
+        <tr><td><code>read</code>, <code>write</code>, <code>delete:comment</code></td><td>Comments</td></tr>
+        <tr><td><code>read</code>, <code>write:attachment</code></td><td>Images and files</td></tr>
+        <tr><td><code>read</code>, <code>write:label</code></td><td>Tags, which are also Confluence labels</td></tr>
+        <tr><td><code>write:watcher</code></td><td>Following a question also watches it in Confluence</td></tr>
+        <tr><td><code>read:space</code></td><td>Which spaces each person can open and administer</td></tr>
+        <tr><td><code>read:user</code>, <code>read:content-details</code></td><td>Names of people, and finding them to mention them</td></tr>
+        <tr><td><code>search</code></td><td>Search in texts, similar pages, and pages with the old macro</td></tr>
+        <tr><td><code>read</code>, <code>write:page</code></td><td>Changing the old macro, only on the pages an administrator chooses</td></tr>
+        <tr><td><code>storage:app</code></td><td>Forge storage</td></tr>
+        <tr><td><code>report:personal-data</code></td><td>The weekly report of account IDs</td></tr>
+      </table></div>
+
+      <h2>Logs</h2>
+      <p>When something fails, the app writes a line in the Forge logs with the kind of request, its path without parameters, the answer code, Atlassian's number for that request, the place in our code, and the number of the question, answer or comment. It does not write titles, texts, searches, names or webhook URLs. Atlassian keeps those logs under its own rules.</p>
+
+      <h2 id="security">Security</h2>
+      <ul class="ticks">
+        <li>The app is hosted by Atlassian on Forge. We have no servers for it.</li>
+        <li>It can contact only the chat addresses named above. Each webhook URL is checked before it is saved and before each message.</li>
+        <li>Webhook URLs are kept in the encrypted store of Forge. They are never shown again, and are not written in the audit log or in the logs.</li>
+        <li>Atlassian encrypts the data in Forge storage and keeps it apart for each site.</li>
+        <li>To report a security problem, write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a> with "Security" in the subject. We reply within two business days.</li>
+      </ul>
+
+      <h2>Where the data is</h2>
+      <p>Questions, answers, comments and files are in your Confluence, wherever it is. The rest is in Forge storage, which Atlassian runs. Because the app can send messages to chat services, Atlassian may not list it among the apps that can be pinned to a location. Atlassian explains the conditions in <a href="https://developer.atlassian.com/platform/forge/data-residency/">Forge data residency</a>.</p>
+
+      <h2>Payments</h2>
+      <p>Subscriptions are sold and billed by Atlassian. We never see your payment details. Atlassian may share details of the customer with us as part of its Marketplace reporting. We use them only to provide support and to meet our tax and accounting duties.</p>
+
+      <h2>Third parties</h2>
+      <ul class="ticks">
+        <li><b>Atlassian</b>: hosts the app, its storage and its logs, and does the billing. See the <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian privacy policy</a>.</li>
+        <li><b>Slack, Microsoft or Google</b>: only the one a space administrator connects, and only the messages described above.</li>
+        <li><b>GitHub Pages</b> (GitHub, Inc.): hosts this website. GitHub may log the IP address of visitors for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+      </ul>
+      <p>We do not sell data or share it with anybody else.</p>
+
+      <h2>Email</h2>
+      <p>If you write to us, we use your email address and message only to answer you, and we keep them while we need them for that support request. We do not send newsletters or marketing.</p>
+
+      <h2>Uninstalling</h2>
+      <p>Atlassian keeps the data in Forge storage for 28 days after the app is uninstalled and then destroys it. Questions and answers are Confluence content created by the app, and the app is what shows them. If you want to keep a copy, export them before you uninstall it.</p>
+
+      <h2>Your rights</h2>
+      <p>Your organization decides who uses Confluence and what is written in it. For the data in the app, we act on its behalf. Under the GDPR you can ask to access, correct or delete personal data, or object to its use, by writing to the email above. You can also complain to the Spanish data protection authority (Agencia Española de Protección de Datos, <a href="https://www.aepd.es">www.aepd.es</a>).</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update this page and its date. If the app ever starts sending anything else outside Atlassian, we will say so here before it does.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap narrow">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

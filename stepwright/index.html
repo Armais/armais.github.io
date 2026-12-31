@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepwright: BDD and Gherkin scenarios for Jira Cloud</title>
+  <meta name="description" content="Write Given, When, Then scenarios in the Jira issue, keep them as .feature files in GitHub, GitLab or Bitbucket, and see whether your builds pass. Imports scenarios from Behave Pro.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .scroll.wide table { min-width: 560px; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Stepwright</a>
+      <nav><a href="help.html">User guide</a><a href="moving-from-behave-pro.html">Moving from Behave Pro</a><a href="mailto:armaisdiaz@gmail.com">Support</a></nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap">
+      <div class="app"><img src="icon.svg" alt="" width="56" height="56">Stepwright for Jira Cloud</div>
+      <h1>Gherkin scenarios in your Jira issues and in your Git repository</h1>
+      <p>Write how something should behave as Given, When, Then, in the issue where the work is. Stepwright keeps it as a .feature file, in Jira or in your repository, and shows whether your builds pass.</p>
+      <!-- LAUNCH: change the button to <a class="btn" href="(listing address)">Get it from the Atlassian Marketplace</a> and delete the "not on the Marketplace yet" line. -->
+      <p><a class="btn" href="help.html">Read the user guide</a></p>
+      <p class="small">Stepwright is not on the Atlassian Marketplace yet.</p>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <div class="wrap">
+      <div class="shot"><a href="img/issue.webp"><img src="img/issue.webp" width="1840" height="900" alt="The Scenarios panel of a Jira issue, with its scenarios, the result of each one, the people who say it is ready and an open question"></a></div>
+      <p class="caption">The scenarios of an issue. All the pictures show example data.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What it does</h2>
+        <div class="grid">
+          <div class="card"><h3>An editor that knows your steps</h3><p>It suggests the steps your project already uses, lines up the tables and marks a mistake on its line. Keywords work in all the languages of Gherkin.</p></div>
+          <div class="card"><h3>Git in both directions</h3><p>What you save in Jira is a commit. What the team pushes shows in Jira. Use one branch for everything, or a branch per issue.</p></div>
+          <div class="card"><h3>Results of your builds</h3><p>Your build sends its report with one command. Each scenario then says whether it passes, and shows the error if it does not.</p></div>
+          <div class="card"><h3>Coverage by issue</h3><p>See which issues have no scenarios and which ones fail. Narrow the list with JQL and save it as CSV.</p></div>
+          <div class="card"><h3>Questions and Ready</h3><p>Ask what is not clear and say when it is. An open question can stop the issue from moving on, if you add the validator to your workflow.</p></div>
+          <div class="card"><h3>Test sessions</h3><p>Exploratory testing with a charter, a clock, notes with screenshots, and defects that are linked to the issue.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The same files your tests run</h2>
+        <p>Connect a repository of GitHub, GitLab or Bitbucket Cloud, or your own GitLab server. Stepwright changes only the lines of the scenario that somebody edits. Your comments and the format of the file stay as they are.</p>
+      <div class="shot"><a href="img/project.webp"><img src="img/project.webp" width="1840" height="900" loading="lazy" alt="The features of a project with their tags, number of scenarios and results of the last build, and one with an error in a line"></a></div>
+      <p class="caption">The features of a project that keeps them in a repository.</p>
+        <p>No repository? The scenarios are kept in Jira, and you can move them to Git later.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>See what has no scenarios, and what fails</h2>
+      <div class="shot"><a href="img/coverage.webp"><img src="img/coverage.webp" width="1840" height="900" loading="lazy" alt="A list of Jira issues with their status, their number of scenarios and the results of each one"></a></div>
+      <p class="caption">The issues of a project, with their scenarios and results.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Do you use Behave Pro?</h2>
+        <p>That app is built on Atlassian Connect, and Atlassian ends support for Connect on 31 January 2027. If your scenarios are in Git, connect the same repository and there is nothing to import. If they are kept in Behave Pro, Stepwright can bring them with their steps, tags and links to issues. You see the plan before anything is written, and you can undo it.</p>
+        <p><a class="btn solid" href="moving-from-behave-pro.html">See how to move</a></p>
+      <div class="shot"><a href="img/import.webp"><img src="img/import.webp" width="1840" height="900" loading="lazy" alt="The plan of an import: the number of features, scenarios and linked issues, and what will happen with each file"></a></div>
+      <p class="caption">The plan of an import, before anything is written.</p>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <!-- LAUNCH: once the prices are approved, say here what is free and what is paid, as in the listing (atlassian/scenarios/listing/ficha.md). -->
+        <p>The price will be on the Atlassian Marketplace when Stepwright is published there. Atlassian will do the billing.</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <h3>Does it work on Jira Data Center?</h3>
+        <p>No. Only on Jira Cloud.</p>
+        <h3>Does it run my tests?</h3>
+        <p>No. Your build runs them, with Cucumber, behave, SpecFlow, Reqnroll or any tool that writes one of the <a href="help.html#results">report formats</a> it reads. Stepwright shows the results.</p>
+        <h3>Does anything leave Atlassian?</h3>
+        <p>Only if you connect a repository or import from Behave Pro. The scenarios you save go to your own repository, with the name of the person who saved them. Without Git and without the importer, nothing leaves. See the <a href="privacy.html#leaves">privacy policy</a>.</p>
+        <h3>Which Git servers can it use?</h3>
+        <p>GitHub.com, GitLab.com, Bitbucket Cloud, and your own GitLab server if it can be reached from the internet. Not GitHub Enterprise Server or Bitbucket Data Center.</p>
+        <h3>Can we take our scenarios out?</h3>
+        <p>Yes. A project administrator can download all the .feature files in a zip, also without a licence. If they are in Git, they are already yours.</p>
+        <h3>In which languages is it?</h3>
+        <p>The app is in English, Spanish, German and French.</p>
+        <h3 id="support">Who makes it?</h3>
+        <p>LionRoar, in Tudela, Spain. Write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. We reply within two business days.</p>
+        <p class="small">Jira and Atlassian are trademarks of Atlassian. Behave Pro is an app by Hindsight Software. LionRoar is not related to them, and Atlassian does not endorse these pages.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

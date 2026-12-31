@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepwright privacy policy</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .scroll.wide table { min-width: 560px; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap narrow">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Stepwright</a>
+      <nav><a href="help.html">User guide</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </header>
+  <main class="wrap narrow legal">
+    <section>
+      <h1>Privacy policy</h1>
+      <p class="small">Stepwright for Jira Cloud. Last updated: 31 December 2026.</p>
+
+      <h2>Who we are</h2>
+      <p>Stepwright is made by LionRoar, Calle Díaz Bravo 16, 31500 Tudela, Navarra, Spain. Contact: <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. In this policy, "we" means LionRoar.</p>
+
+      <h2>The short version</h2>
+      <p>Stepwright runs on Atlassian Forge, inside Atlassian. We have no servers and no database of our own. Scenarios, questions, votes, test sessions and test results are kept in Forge storage. People are stored as Atlassian account IDs, not as names or email addresses.</p>
+      <p>Two things can leave Atlassian, and only if your administrators set them up. If a project is connected to a Git repository, its scenarios go to that repository, with the name of the person who saved them. If somebody imports from Behave Pro with its export key, that key goes to Behave Pro. Nothing is sent to us. There are no cookies, analytics or tracking.</p>
+
+      <h2>What the app reads and writes</h2>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Data</th><th>What Stepwright does with it</th><th>Where it is kept</th></tr>
+        <tr><td>Scenarios: the text of the .feature files, with their tags and the keys of the issues they are linked to</td><td>Creates, shows, edits and deletes them when people ask for it. If the project uses Git, it keeps a copy to show them.</td><td>Forge storage. With Git, also in your repository.</td></tr>
+        <tr><td>Earlier versions of each file, in projects that keep their scenarios in Jira: account ID, date, what was done and the text</td><td>Shows them in History, and goes back to one if somebody asks. The last 50 of each file.</td><td>Forge storage. With Git, the history is in your repository.</td></tr>
+        <tr><td>Issues and projects of Jira: key, summary, status, type, components, labels, and sprints</td><td>Shows them next to the scenarios.</td><td>Forge storage has the ID and the key of the issues with something of Stepwright; for up to an hour, the name of the project; for up to six hours, the names of the components and labels of those issues, for the filters; and, with a branch per issue, the name of the branch, which has part of the summary. The rest is not stored.</td></tr>
+        <tr><td>Questions: account ID, date, text and who resolved them. Ready votes: account IDs</td><td>Shows them in the issue. The question is also a comment of the issue, written as the person who asks.</td><td>Forge storage. The comment, in Jira.</td></tr>
+        <tr><td>Test sessions: title, charter, tester's account ID, times, notes with their author, names of the attached files, defects, and the summary</td><td>Shows them to people who can see the issue. The files are attached to the issue in Jira.</td><td>Forge storage. The files and the defects, in Jira.</td></tr>
+        <tr><td>Test results that your builds send: names of features and scenarios, steps, result, time, error texts of up to 2,000 characters, commit, number and address of the build, and what you write in X-PARAM</td><td>Shows them next to each scenario. The last 40 commits of each project.</td><td>Forge storage.</td></tr>
+        <tr><td>Settings of each project: what is on, language, states, repository, branch and folder</td><td>Does what they say.</td><td>Forge storage. Whether scenarios and sessions are on, also in a property of the project in Jira.</td></tr>
+        <tr><td>Git connections: name, service, server, account ID of who added it and of who last changed the token, dates, the projects that can use it, and the access token</td><td>Uses the token to read and save the files.</td><td>Forge storage. The token, in its encrypted store for secrets.</td></tr>
+        <tr><td>Keys for builds: name, what each one is for, dates and a fingerprint (SHA-256) of the key</td><td>Checks which project a build belongs to. The key itself is not stored.</td><td>Forge storage.</td></tr>
+        <tr><td>Numbers in each issue: how many scenarios, open questions, votes and sessions it has, and in a defect, the issue, the session and the sprint where it was found</td><td>Makes them available to JQL and workflows.</td><td>Properties of the issue, in Jira.</td></tr>
+        <tr><td>Imports: the .feature files received, the plan, the account ID of who did it, and what is needed to undo it</td><td>Imports the scenarios and undoes the import.</td><td>Forge storage.</td></tr>
+        <tr><td>Address of your Jira site</td><td>Makes the links of the emails.</td><td>Forge storage.</td></tr>
+        <tr><td>Names of people</td><td>Asks Jira for them each time they are shown.</td><td>Not stored.</td></tr>
+        <tr><td>Drafts, filters and small choices of each person, and what they may do in each project</td><td>Keeps what you have not saved yet, how you like to see the lists, and which buttons to draw. Before saving anything, the app asks Jira again.</td><td>Your browser's local storage.</td></tr>
+      </table></div>
+      <p>The app does not store email addresses. When somebody edits a scenario, Jira can send an email to the reporter, the assignee and the watchers of its issues, with the name and the new text of the scenario. A project administrator can turn that off.</p>
+      <p>What people see and write is checked against Jira with the permissions of the person using the app.</p>
+
+      <h2 id="leaves">What leaves Atlassian</h2>
+      <h3>Your Git repository</h3>
+      <p>Only if a Jira administrator adds a Git connection and lets a project use it, and an administrator of that project connects a repository. Then the app talks to the service that you chose, and to no other: GitHub (<code>api.github.com</code>), GitLab (<code>gitlab.com</code>), Bitbucket (<code>api.bitbucket.org</code>), or your own GitLab server, at the address that a Jira administrator has approved.</p>
+      <p>Each time somebody saves, moves, links or deletes something in Jira, the app makes a commit. It has:</p>
+      <ul class="ticks">
+        <li>The full text of the .feature files that change, with the tags of their scenarios. The keys of the issues are among those tags.</li>
+        <li>The name of the person, as shown in Jira, as the author. The address of the author is always <code>stepwright@noreply.invalid</code>. The person's own address is not sent.</li>
+        <li>A message that says what was done, with the name of the scenario or feature, or the key of the issue. For example, "Updating scenario: Paying with an expired card".</li>
+        <li>With a branch per issue, a branch whose name has the key of the issue and part of its summary.</li>
+      </ul>
+      <p>When a repository is connected, the app also creates a webhook in it: an address at Atlassian that belongs to your installation of Stepwright, and a secret. The service calls that address when somebody pushes. The app checks the signature or the secret, takes only the names of the repository and the branch, and does not store the rest.</p>
+      <p>The app reads the list of repositories and branches that the token can see, the .feature files of the folder you chose, and the last commits of a file when somebody opens its history. Commits are shown with the name of their author, and are not stored.</p>
+      <p>Questions, votes, test sessions and test results are not sent to Git. If a project is disconnected, what is in the repository stays there. It is under your own agreement with that service, and Stepwright cannot delete it.</p>
+
+      <h3>Behave Pro, during an import</h3>
+      <p>Only if somebody imports with the export key. The app sends the username, the key and the number of the Jira project to <code>behave.pro</code>, <code>behavepro.hindsightsoftware.com</code> and <code>au.behavepro.hindsightsoftware.com</code>, one after another until one of them answers with the scenarios. They are the addresses of Behave Pro, by Hindsight Software. The key is used for that download and is not stored. If you import with a zip file, nothing is sent to Behave Pro.</p>
+
+      <h3>Your builds</h3>
+      <p>Your build servers send test results to an address at Atlassian that belongs to your installation of Stepwright, and can download the scenarios of a project from another one. Each one needs a key of that project made for it: a key that sends results cannot download scenarios, and the other way round. This happens only if you add the command to your build.</p>
+
+      <h2>Closed accounts</h2>
+      <p>Once a week the app tells Atlassian which account IDs it has stored, as Atlassian requires, to learn which accounts have been closed. For a closed account it deletes the person's votes, and removes their ID from questions, notes, sessions, history, imports and connections. What they wrote stays, under "Former user". The names of authors in the commits of your repository are not changed.</p>
+
+      <h2>Permissions</h2>
+      <p>The app asks for these permissions of Jira:</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Permission</th><th>What for</th></tr>
+        <tr><td><code>read:jira-work</code></td><td>Issues, projects and their properties. During an import, also the counters that Behave Pro left in each issue</td></tr>
+        <tr><td><code>write:jira-work</code></td><td>The comment of a question, defects and issues that people create, their links, the files of a note, the emails about changes and the numbers in each issue</td></tr>
+        <tr><td><code>read:jira-user</code></td><td>Names of people, and finding a tester</td></tr>
+        <tr><td><code>manage:jira-project</code></td><td>Marks in the project whether scenarios and test sessions are on, and shows the panel in its issues</td></tr>
+        <tr><td><code>storage:app</code></td><td>Forge storage</td></tr>
+        <tr><td><code>report:personal-data</code></td><td>The weekly report of account IDs</td></tr>
+      </table></div>
+
+      <h2>Logs</h2>
+      <p>When something fails, the app writes a line in the Forge logs with the kind of request, its path without parameters, the answer code, Atlassian's number for that request, the place in our code, and the number of the issue or the project. For Git it writes only the service, the kind of request and the answer code. It does not write the text of scenarios, notes or questions, names, tokens or keys. Atlassian keeps those logs under its own rules.</p>
+
+      <h2 id="security">Security</h2>
+      <ul class="ticks">
+        <li>The app is hosted by Atlassian on Forge. We have no servers for it.</li>
+        <li>It can contact only the addresses named above. Forge blocks any other. Your own GitLab server works only after a Jira administrator approves its address.</li>
+        <li>Git tokens are kept in the encrypted store of Forge. They are used only on the server, are never shown again, and are not written in the logs. Only Jira administrators can add or remove a connection, change its token, or say which projects can use it. In the rest of the projects it cannot be used to read or write a repository. When a connection is removed, its token is deleted.</li>
+        <li>You decide what a token can reach when you create it. The app needs to read and write files and webhooks in the repositories you choose, and nothing else.</li>
+        <li>Calls from Git services are checked by their signature, or by their secret in GitLab. Calls from builds need a key. It is shown once, works for one project and for one thing only, and a project administrator can revoke it.</li>
+        <li>Atlassian encrypts the data in Forge storage and keeps it apart for each site.</li>
+        <li>To report a security problem, write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a> with "Security" in the subject. We reply within two business days.</li>
+      </ul>
+
+      <h2>Where the data is</h2>
+      <p>What the app stores is in Forge storage, which Atlassian runs. Your repository is where you have it. Because the app can talk to Git services, Atlassian may not list it among the apps that can be pinned to a location. Atlassian explains the conditions in <a href="https://developer.atlassian.com/platform/forge/data-residency/">Forge data residency</a>.</p>
+
+      <h2>Payments</h2>
+      <p>Subscriptions are sold and billed by Atlassian. We never see your payment details. Atlassian may share details of the customer with us as part of its Marketplace reporting. We use them only to provide support and to meet our tax and accounting duties.</p>
+
+      <h2>Third parties</h2>
+      <ul class="ticks">
+        <li><b>Atlassian</b>: hosts the app, its storage and its logs, and does the billing. See the <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian privacy policy</a>.</li>
+        <li><b>GitHub, GitLab or Bitbucket</b>: only the one your administrators connect, and only what is described above. Bitbucket is also a product of Atlassian.</li>
+        <li><b>Hindsight Software</b> (Behave Pro): only during an import with its export key.</li>
+        <li><b>GitHub Pages</b> (GitHub, Inc.): hosts this website. GitHub may log the IP address of visitors for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+      </ul>
+      <p>We do not sell data or share it with anybody else.</p>
+
+      <h2>Email</h2>
+      <p>If you write to us, we use your email address and message only to answer you, and we keep them while we need them for that support request. We do not send newsletters or marketing.</p>
+
+      <h2>Deleting and uninstalling</h2>
+      <p>If a Jira project is deleted, the app deletes what it had of that project. If an issue is deleted, it deletes its questions, votes and sessions. The scenarios that were linked to it stay in their feature.</p>
+      <p>Atlassian keeps the data in Forge storage for 28 days after the app is uninstalled and then destroys it. If your scenarios are kept in Jira and you want a copy, <a href="help.html#export">export them</a> before you uninstall it. What is in your repository, and the comments, defects and files in Jira, stay.</p>
+
+      <h2>Your rights</h2>
+      <p>Your organization decides who uses Jira and what is written in it. For the data in the app, we act on its behalf. Under the GDPR you can ask to access, correct or delete personal data, or object to its use, by writing to the email above. You can also complain to the Spanish data protection authority (Agencia Española de Protección de Datos, <a href="https://www.aepd.es">www.aepd.es</a>).</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update this page and its date. If the app ever starts sending anything else outside Atlassian, we will say so here before it does.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap narrow">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

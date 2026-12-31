@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Querylane: CQL query builder and results macro for Confluence</title>
+  <meta name="description" content="Search Confluence with CQL, in text or with a query builder. Export every result to CSV, share searches and show the results on a page. Moves the macros left by CQL Search.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .scroll.wide table { min-width: 560px; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Querylane</a>
+      <nav><a href="help.html">User guide</a><a href="moving-from-cql-search.html">Moving from CQL Search</a><a href="mailto:armaisdiaz@gmail.com">Support</a></nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap">
+      <div class="app"><img src="icon.svg" alt="" width="56" height="56">Querylane for Confluence Cloud</div>
+      <h1>Search Confluence with CQL and put the results on a page</h1>
+      <p>Write the query with suggestions or build it in rows. Save it, share it, export every result to CSV, or show the results as a table on any page.</p>
+      <!-- LAUNCH: change the button to <a class="btn" href="(listing address)">Get it from the Atlassian Marketplace</a> and delete the "not on the Marketplace yet" line. -->
+      <p><a class="btn" href="help.html">Read the user guide</a></p>
+      <p class="small">Querylane is not on the Atlassian Marketplace yet.</p>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <div class="wrap">
+      <div class="shot"><a href="img/search.webp"><img src="img/search.webp" width="1840" height="900" alt="Querylane in Confluence: a CQL query, the same query as rows in the builder, and a table with nine results"></a></div>
+      <p class="caption">A query, the same query in the builder, and its results. All the pictures show example data.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What it does</h2>
+        <div class="grid">
+          <div class="card"><h3>CQL with suggestions</h3><p>Fields, operators, people, spaces, pages and labels are suggested while you write. Mistakes are explained in words, some with a one-click fix.</p></div>
+          <div class="card"><h3>Query builder</h3><p>One row for each condition, with groups and sorting. Rows and text stay in step, so you can start in one and finish in the other.</p></div>
+          <div class="card"><h3>Export to CSV</h3><p>Every result, not only the ones on the screen, with the columns you chose. You can also copy the table and paste it in a page or a spreadsheet.</p></div>
+          <div class="card"><h3>Saved searches</h3><p>Keep them for yourself or share them with everybody on the site. You can change one later and save over it. Each person gets only the results they are allowed to see.</p></div>
+          <div class="card"><h3>CQL results macro</h3><p>A table with the results of a query, on any page. It is worked out each time the page is opened. It is also in PDF and Word exports.</p></div>
+          <div class="card"><h3>Nothing leaves Atlassian</h3><p>Everything runs on Forge, inside Atlassian. Nothing is sent to our servers: there are none. See the <a href="privacy.html">privacy policy</a>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The results on a page</h2>
+      <div class="shot"><a href="img/page.webp"><img src="img/page.webp" width="1840" height="900" loading="lazy" alt="A Confluence page called Operations dashboard with two tables: incidents and how-to pages"></a></div>
+      <p class="caption">A page with two CQL results macros. The first one shows its query.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Do you use CQL Search?</h2>
+        <p>CQL Search, by StreamlineSoft, is built on Atlassian Connect. Atlassian ends support for Connect on 31 January 2027. Querylane finds the pages that have the CQL Query macro and changes it for its own, with the same query, limit and columns. You choose the pages, and you can undo each one.</p>
+        <p><a class="btn solid" href="moving-from-cql-search.html">See how to move</a></p>
+      <div class="shot"><a href="img/move.webp"><img src="img/move.webp" width="1840" height="900" loading="lazy" alt="The list of pages that have the macro of CQL Search, with their status: ready, archived or by hand"></a></div>
+      <p class="caption">Which pages have the old macro, and which ones are ready.</p>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <!-- LAUNCH: once the prices are approved, say here what is free and what is paid, as in the listing (atlassian/search/listing/ficha.md). -->
+        <p>The price will be on the Atlassian Marketplace when Querylane is published there. Atlassian will do the billing.</p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <h3>Does it work on Confluence Data Center?</h3>
+        <p>No. Only on Confluence Cloud.</p>
+        <h3>Can people find pages they should not see?</h3>
+        <p>No. Every search is made with the permissions of the person who is looking, in the search page and in the macro.</p>
+        <h3>In which languages is it?</h3>
+        <p>English, Spanish, German and French.</p>
+        <h3>Who makes it?</h3>
+        <p>LionRoar, in Tudela, Spain. Write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. We reply within two business days.</p>
+        <p class="small">Confluence and Atlassian are trademarks of Atlassian. CQL Search is an app by StreamlineSoft. LionRoar is not related to StreamlineSoft, and Atlassian does not endorse these pages.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

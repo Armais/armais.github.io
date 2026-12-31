@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving from Behave Pro to Stepwright: export and import your BDD scenarios in Jira</title>
+  <meta name="description" content="How to move Gherkin scenarios from Behave Pro for Jira Cloud to Stepwright, with their links to issues, tags and manual tests. What is imported, what is not, builds and JQL filters.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .data td:first-child code { white-space: nowrap; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap narrow">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Stepwright</a>
+      <nav><a href="help.html">User guide</a><a href="./#support">Support</a></nav>
+    </div>
+  </header>
+  <!-- LAUNCH: do not publish this page until the import has been done on a real Jira site with Behave Pro installed. Until now it has only been tested on a
+       simulated one. Check there, one by one: the download with the export key, a real zip (names, accents, language), the counters that Behave Pro leaves in
+       each issue, the origin of the defects, and connecting a real repository. Correct here whatever is different. -->
+  <main class="wrap narrow">
+    <section>
+      <h1>Moving from Behave Pro to Stepwright</h1>
+      <p>This guide is for administrators of Jira Cloud who have Behave Pro, by Hindsight Software, and want to go on with their scenarios in Stepwright. It says what comes over, what does not, and how to do it.</p>
+      <!-- LAUNCH: delete this note. -->
+      <p class="note">Stepwright is not on the Atlassian Marketplace yet. This guide describes the first version.</p>
+      <ul class="ticks">
+        <li><a href="#date">What happens on 31 January 2027</a></li>
+        <li><a href="#kept">What you keep and what cannot be brought</a></li>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#where">Where your scenarios are now</a></li>
+        <li><a href="#import">Import scenarios kept in Behave Pro</a></li>
+        <li><a href="#git">Projects that keep their scenarios in Git</a></li>
+        <li><a href="#builds">Change your builds</a></li>
+        <li><a href="#filters">Change your JQL filters</a></li>
+        <li><a href="#undo">Undo</a></li>
+        <li><a href="#uninstall">Uninstall Behave Pro</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+
+      <h2 id="date">What happens on 31 January 2027</h2>
+      <p>Behave Pro for Jira Cloud is built on Atlassian Connect. Atlassian ends support for Connect on 31 January 2027. In <a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">its page for administrators</a>, Atlassian says:</p>
+      <ul class="ticks">
+        <li>Installed apps do not stop working by themselves that day. They stay installed.</li>
+        <li>They are no longer supported. Atlassian will only fix critical security problems in Connect.</li>
+        <li>They may lose functions or stop working later, also without notice.</li>
+      </ul>
+      <p>So there is no need to do this in a hurry. But the scenarios that are not in Git can only be taken out while Behave Pro works, so keep a copy of them soon, whatever you decide.</p>
+      <!-- LAUNCH: look again at whether Hindsight has announced a Forge version, and change the date. -->
+      <p class="note">On 30 December 2026 we found no public announcement of a Forge version of Behave Pro. Ask Hindsight before you decide. If they publish one, you may not have to change anything.</p>
+
+      <h2 id="kept">What you keep and what cannot be brought</h2>
+      <h3>You keep</h3>
+      <div class="scroll"><table class="data">
+        <tr><th>In Behave Pro</th><th>In Stepwright</th></tr>
+        <tr><td>Features, with their description and background</td><td>The same text</td></tr>
+        <tr><td>Scenarios, with their tables and examples, also the ones without an issue</td><td>The same text</td></tr>
+        <tr><td>Links to issues, also when a scenario belongs to several</td><td>The same. They are tags with the key of the issue</td></tr>
+        <tr><td>Manual or automated, and your own tags</td><td>The same</td></tr>
+        <tr><td>In a defect, the issue and the sprint where it was found</td><td>The same, if you turn on <b>Test sessions</b>. The issue is under <b>Found while testing</b>, and the sprint is for JQL</td></tr>
+        <tr><td>The way your builds send results</td><td>Only <a href="#builds">the address and the key</a> change</td></tr>
+      </table></div>
+      <h3>It cannot be brought</h3>
+      <div class="scroll"><table class="data">
+        <tr><th>What</th><th>Why, and what to do</th></tr>
+        <tr><td>Test sessions, with their notes and files</td><td>Behave Pro has no way to export them. Copy by hand the ones you want to keep. The defects are Jira issues, so they stay.</td></tr>
+        <tr><td>Who said Ready</td><td>Behave Pro only leaves the number of votes in Jira. People say it again in the issues that are still open.</td></tr>
+        <tr><td>Which questions are open or resolved</td><td>Their text stays in the comments of each issue. Ask again the ones that are still open.</td></tr>
+        <tr><td>Earlier versions of the scenarios kept in Behave Pro</td><td>Only the last one can be exported. If they are in Git, the whole history is in your repository.</td></tr>
+        <tr><td>Past test results</td><td>The new ones arrive with your next build.</td></tr>
+        <tr><td>Behave Pro for Jira Data Center</td><td>Stepwright works only on Jira Cloud. If the server version gives you .feature files, you can import them.</td></tr>
+      </table></div>
+
+      <h2 id="before">Before you start</h2>
+      <ul class="ticks">
+        <li><b>Leave Behave Pro installed</b> until the end, and do not turn it off in a project before you have imported it. According to <a href="https://help.hindsightsoftware.com/en/articles/5484412-reinstalling-behave-pro-from-jira">its help</a>, turning it off in a project removes the data it keeps in Jira.</li>
+        <li>You need to administer Jira and the project, and a licence or a trial of Stepwright. When a trial ends, people can still read and export what you imported.</li>
+        <li>Do it one project at a time. Start with a small one.</li>
+        <li>Tell people when you will do it, and ask them to stop editing scenarios in Behave Pro from that moment.</li>
+      </ul>
+
+      <h2 id="where">Where your scenarios are now</h2>
+      <p>In the settings of Jira, open <b>Apps</b>, <b>Stepwright</b>, <b>Move from Behave Pro</b>. It lists the projects that use Behave Pro and says where each one keeps its scenarios.</p>
+      <div class="scroll"><table class="data">
+        <tr><th>It says</th><th>What to do</th></tr>
+        <tr><td><b>Kept in Behave Pro</b></td><td><a href="#import">Import them</a>.</td></tr>
+        <tr><td><b>In a Git repository</b></td><td>There is nothing to import. <a href="#git">Connect the same repository</a>.</td></tr>
+      </table></div>
+
+      <h2 id="import">Import scenarios kept in Behave Pro</h2>
+      <h3>With the export key</h3>
+      <ol class="steps">
+        <li>In Jira, open the settings of the project and then <b>Behave Pro</b>. Next to <b>Export API Key</b>, choose <b>Configure</b>. Copy the username, which is not an email address, and the API key.</li>
+        <li>In the settings of Jira, open <b>Apps</b>, <b>Stepwright</b>, <b>Move from Behave Pro</b>, and press <b>Prepare</b> next to the project.</li>
+        <li>Paste the username and the key, and press <b>Read the scenarios</b>. Stepwright downloads them from Behave Pro. The key is used for this download only and is not stored.</li>
+        <li>Read the plan. Nothing has been written yet.</li>
+        <li>Press <b>Import</b>. You can close the page: it goes on by itself.</li>
+        <li>When it ends, Stepwright compares the number of scenarios of each issue with the number that Behave Pro had left in it. If any are different, it lists them.</li>
+        <li>Open two or three issues that you know well and look at their scenarios.</li>
+      </ol>
+      <div class="shot"><a href="img/import.webp"><img src="img/import.webp" width="1840" height="900" alt="The plan of an import: 4 features, 7 scenarios, 6 linked to issues and 1 not linked, and what happens to each file"></a></div>
+      <p class="caption">The plan, before anything is written. Example data.</p>
+      <h3>With a zip file</h3>
+      <p>If you prefer not to give the key, choose <b>With a zip file</b>. The page has the command to download the zip from Behave Pro. The command includes the manual scenarios. The zip is opened in your browser and only its .feature files are sent. Loose .feature files work too.</p>
+      <p>Keep that zip. It is your copy of the scenarios.</p>
+      <h3>What the plan says of each file</h3>
+      <div class="scroll"><table class="data">
+        <tr><th>It says</th><th>What it means</th></tr>
+        <tr><td><b>New</b></td><td>The feature is created.</td></tr>
+        <tr><td><b>Already here</b></td><td>The project has it. Nothing changes.</td></tr>
+        <tr><td><b>Added to</b></td><td>The feature is here but lacks some scenarios. They are added at the end. The ones that are here stay as they are, also if the text is different.</td></tr>
+        <tr><td><b>With another name</b></td><td>Another file has that name, so this one gets a number.</td></tr>
+        <tr><td><b>Left out</b></td><td>It cannot be read. It says why and in which line. Fix the file and import it later.</td></tr>
+      </table></div>
+      <ul class="ticks">
+        <li>If the file names a Jira issue that does not exist, or that you cannot see, the plan says it. The scenario is imported and keeps the tag.</li>
+        <li>You can import again. What is already here is not duplicated.</li>
+        <li>An import can have up to 5,000 files and 120 MB, and each file up to 200 KB.</li>
+        <li>In a very large project, the comparison goes on for some time after the import. The page says so.</li>
+      </ul>
+
+      <h2 id="git">Projects that keep their scenarios in Git</h2>
+      <p>Links to issues, manual tests and tags are written in your files. Stepwright reads them from there.</p>
+      <ol class="steps">
+        <li>In the settings of Behave Pro in the project, note down the repository, the branch, the folder, and whether it uses a branch for each issue.</li>
+        <li>From now on, change scenarios in only one of the two apps, so that they do not write in the same files.</li>
+        <li><a href="help.html#git">Connect the repository in Stepwright</a>, with the same branch, folder and way of working. Before you finish, you see how many .feature files it has found.</li>
+        <li>Open <b>Scenarios</b> in the menu of the project, and then <b>Repository</b>. If a file has a mistake, it is listed there.</li>
+        <li><a href="#builds">Change the address and the key in your builds</a>.</li>
+        <li>Save what is only in Behave Pro. Test sessions, with their notes and files, and past results are not in the repository and cannot be brought here. Open the ones you need and save them, for example as a PDF.</li>
+        <li>When you have checked that everything is here, turn off Behave Pro in the project. According to its help, this removes the data it keeps in Jira and does not touch the repository.</li>
+      </ol>
+      <p>Stepwright works with GitHub, GitLab, Bitbucket Cloud and your own GitLab server. If you use a branch for each issue, their names have the same form as in Behave Pro, so it finds the ones that are open.</p>
+
+      <h2 id="builds">Change your builds</h2>
+      <h3>Sending test results</h3>
+      <p>In the settings of the project, open <b>Stepwright</b>, <b>Test reports</b>, and create a key. If it asks what the key is for, choose <b>Send results</b>. In your build, change two things: the address and the value of <code>X-API-KEY</code>. The report and the rest of the headers stay the same: <code>X-COMMIT-ID</code>, <code>X-BUILD-ID</code>, <code>X-BUILD-URL</code> and <code>X-PARAM</code>.</p>
+      <h3>Downloading the scenarios</h3>
+      <p>If your build downloads the scenarios from Behave Pro before the tests, with a command or with one of its packages for Maven, npm, NuGet and others, change that step for the command in <b>Test reports</b>. It needs another key, made with <b>Download scenarios</b>. It works in any build with curl. It leaves out the manual scenarios. With <code style="white-space:nowrap">?manual=true</code> at the end of the address, it includes them. If the scenarios are in Git, your build already has them.</p>
+      <h3>Tags with the state of the issue</h3>
+      <p>If your tests filter by these tags, look at how they are written. Stepwright writes <code>@OPEN</code>, <code>@WIP</code>, <code>@COMPLETED</code> and <code>@ORPHAN</code>. In the settings of the project you can say <a href="help.html#states">which status is which</a>.</p>
+
+      <h2 id="filters">Change your JQL filters</h2>
+      <p>Both apps can be installed at the same time, so the names are different. Filters, boards and dashboards that use the old names have to be edited by hand. Do it before you uninstall Behave Pro: afterwards Jira does not know its names.</p>
+      <div class="scroll"><table class="data">
+        <tr><th>Behave Pro</th><th>Stepwright</th></tr>
+        <tr><td><code>scenarioCount</code></td><td><code>linkedScenarios</code></td></tr>
+        <tr><td><code>questionCount</code></td><td><code>openQuestions</code></td></tr>
+        <tr><td><code>readyCount</code></td><td><code>readyVotes</code></td></tr>
+        <tr><td><code>sessions.count</code></td><td><code>testSessions</code></td></tr>
+        <tr><td><code>sessions.incomplete</code></td><td><code>openTestSessions</code></td></tr>
+        <tr><td><code>defectOf</code></td><td><code>defectFoundIn</code></td></tr>
+        <tr><td><code>foundDuring</code></td><td><code>defectSession</code>, only for new sessions. The numbers of the old ones do not exist here.</td></tr>
+        <tr><td><code>foundInSprint</code></td><td><code>defectSprint</code>. The defects of Behave Pro keep their sprint, if you turn on <b>Test sessions</b>.</td></tr>
+      </table></div>
+      <p>Questions, votes and sessions start from zero, so the filters that count them do too.</p>
+
+      <h2 id="undo">Undo</h2>
+      <p>When an import ends, <b>Undo the import</b> takes out what it wrote. Features that somebody has edited since then stay as they are. Nothing changes in Behave Pro, so you can start again.</p>
+      <p>In a project with Git, <b>Disconnect</b> stops Stepwright from reading and writing the repository. Nothing is deleted in it. The commits made from Jira stay.</p>
+
+      <h2 id="uninstall">Uninstall Behave Pro</h2>
+      <p>Do it when the scenarios are here, the builds send their results here and the filters are changed. The help of Behave Pro says that it keeps your data for 30 days after the subscription ends. Before that, save the test sessions you need, because they are only in Behave Pro. Keep the zip as well.</p>
+
+      <h2 id="questions">Questions</h2>
+      <h3>Can we go back?</h3>
+      <p>Yes, while Behave Pro is installed, working and on in the project. Its scenarios are as they were. What people have written in Stepwright since does not go to Behave Pro, but you can <a href="help.html#export">export it</a> as .feature files.</p>
+      <h3>Can we use both apps for some time?</h3>
+      <p>Yes, in different projects. In the same project they do not talk to each other: what is written in one is not in the other. With Git, do not let both write in the same repository.</p>
+      <h3>Does any of our content leave Atlassian?</h3>
+      <p>With the export key, Stepwright asks the servers of Behave Pro for your scenarios, with the number of the project, the username and the key. If you connect Git, the scenarios go to your repository. See <a href="privacy.html#leaves">what leaves Atlassian</a>.</p>
+      <h3>Are you Hindsight?</h3>
+      <p>No. Stepwright is made by LionRoar and is not related to Hindsight Software. We name their app only to say what can be brought and how.</p>
+      <h3>I need help</h3>
+      <p><a href="./#support">Write to us</a>. We reply within two business days. Do not send keys, tokens or confidential content.</p>
+      <p class="small">Jira and Atlassian are trademarks of Atlassian. Behave Pro is an app by Hindsight Software. LionRoar is not related to them, and Atlassian does not endorse these pages.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap narrow">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

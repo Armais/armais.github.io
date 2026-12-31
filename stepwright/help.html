@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stepwright user guide: Gherkin scenarios in Jira</title>
+  <meta name="description" content="How to write Gherkin scenarios in a Jira issue, connect GitHub, GitLab or Bitbucket, send test results from your build, see coverage by issue, run test sessions and administer Stepwright.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .data td:first-child code { white-space: nowrap; }
+    .scroll.wide table { min-width: 560px; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap narrow">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Stepwright</a>
+      <nav><a href="moving-from-behave-pro.html">Moving from Behave Pro</a><a href="./#support">Support</a></nav>
+    </div>
+  </header>
+  <main class="wrap narrow">
+    <section>
+      <h1>Stepwright user guide</h1>
+      <p>Stepwright adds Gherkin scenarios to the issues of Jira Cloud. A scenario says how something should behave, step by step: Given, When, Then. The scenarios are .feature files, kept in Jira or in your Git repository.</p>
+      <!-- LAUNCH: delete this note. -->
+      <p class="note">Stepwright is not on the Atlassian Marketplace yet. This guide describes the first version.</p>
+      <ul class="ticks">
+        <li><a href="#open">Where to find it</a></li>
+        <li><a href="#start">Turn it on in a project</a></li>
+        <li><a href="#write">Write a scenario in an issue</a></li>
+        <li><a href="#change">Change, link and move scenarios</a></li>
+        <li><a href="#questions">Questions and Ready</a></li>
+        <li><a href="#requirements">Requirements: all the features of a project</a></li>
+        <li><a href="#coverage">Coverage: which issues have scenarios</a></li>
+        <li><a href="#git">Connect a Git repository</a></li>
+        <li><a href="#working">Working with Git</a></li>
+        <li><a href="#results">Send test results from your build</a></li>
+        <li><a href="#sessions">Test sessions</a></li>
+        <li><a href="#jira">JQL, workflows and dashboards</a></li>
+        <li><a href="#settings">Project settings</a></li>
+        <li><a href="#export">Export</a></li>
+        <li><a href="#permissions">Who can do what</a></li>
+        <li><a href="#licence">Without a licence</a></li>
+        <li><a href="#problems">When something does not work</a></li>
+      </ul>
+      <p>If you use Behave Pro, see <a href="moving-from-behave-pro.html">Moving from Behave Pro</a>.</p>
+
+      <h2 id="open">Where to find it</h2>
+      <p>An administrator installs Stepwright from the Atlassian Marketplace. In newer Jira screens a project is called a space, and an issue is called a work item.</p>
+      <div class="scroll"><table class="data">
+        <tr><th>Place</th><th>What is there</th></tr>
+        <tr><td>An issue, panel <b>Scenarios</b></td><td>The scenarios of that issue, its questions and who says it is ready</td></tr>
+        <tr><td>An issue, <b>Test sessions</b></td><td>The exploratory test sessions of that issue</td></tr>
+        <tr><td>The menu of a project, <b>Scenarios</b></td><td>All the features of the project, coverage, test sessions and the state of the repository</td></tr>
+        <tr><td>Project settings, <b>Stepwright</b></td><td>For project administrators: what is on, Git, keys for builds and export</td></tr>
+        <tr><td>Jira settings, Apps, <b>Stepwright</b></td><td>For Jira administrators: Git connections and the move from Behave Pro</td></tr>
+        <tr><td>A dashboard, gadget or widget <b>Scenarios of a project</b></td><td>The last results of a project</td></tr>
+      </table></div>
+
+      <h2 id="start">Turn it on in a project</h2>
+      <p>Stepwright is off in every project until a project administrator turns it on.</p>
+      <ol class="steps">
+        <li>Open the settings of the project and choose <b>Stepwright</b>.</li>
+        <li>In <b>General</b>, tick <b>Scenarios</b>, <b>Test sessions</b> or both.</li>
+        <li>Open an issue of the project. The panel is there.</li>
+      </ol>
+      <p>If the person who turns it on does not administer Jira, the panel may not show in every issue. A Jira administrator then has to do this once: open any issue, open the <b>···</b> menu of the Stepwright panel and choose <b>Show for all work items</b>.</p>
+
+      <h2 id="write">Write a scenario in an issue</h2>
+      <ol class="steps">
+        <li>In the panel <b>Scenarios</b>, press <b>Add scenario</b>.</li>
+        <li>Choose the feature it belongs to, or write a name to create a new one. A feature is a .feature file with the scenarios about the same thing.</li>
+        <li>Give the scenario a name. If you pick one that already exists, it is linked to this issue and not copied.</li>
+        <li>Write the steps. The first word of each line is a keyword: Given, When, Then, And, But.</li>
+        <li>Press <b>Create scenario</b>, or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>⌘</kbd> + <kbd>Enter</kbd> on a Mac).</li>
+      </ol>
+      <div class="shot"><a href="img/editor.webp"><img src="img/editor.webp" width="1840" height="900" alt="The editor of a scenario in a Jira issue, with a list of steps that other scenarios of the project already use"></a></div>
+      <p class="caption">The editor suggests steps that the project already uses. All the pictures show example data.</p>
+      <ul class="ticks">
+        <li><b>Suggestions</b>: as you write, or with <kbd>Ctrl</kbd> + <kbd>Space</kbd>. They are keywords and steps of the same project.</li>
+        <li><b>Mistakes</b> are marked on their line, with what is wrong. A scenario with a mistake is not saved.</li>
+        <li><b>Tables, examples and blocks of text</b> work as in any .feature file. The tables you write are lined up for you. One that was already in the file with another layout keeps it. A scenario with examples is an <b>Outline</b>: it runs once for each row.</li>
+        <li><b>Tags</b>: add them under the steps, for example <code>@smoke</code>. Stepwright does not change the tags you write.</li>
+        <li><b>Automated or Manual</b>: manual scenarios carry the tag <code>@MANUAL</code>. Results of builds are not taken for them.</li>
+        <li>What you write is kept as a draft in your browser. If you close the page, it is there when you come back.</li>
+      </ul>
+
+      <h2 id="change">Change, link and move scenarios</h2>
+      <p>The pencil edits a scenario. Everything else is in its <b>···</b> menu:</p>
+      <div class="scroll"><table class="data">
+        <tr><th>Action</th><th>What it does</th></tr>
+        <tr><td><b>Edit tags</b></td><td>Adds or removes tags.</td></tr>
+        <tr><td><b>History</b></td><td>Who changed it and when, with the text of each version. <b>Go back to this version</b> opens it in the editor. In a project with Git, these are the last commits of the file.</td></tr>
+        <tr><td><b>Move up</b>, <b>Move down</b></td><td>Changes the order in the file. You can also drag the scenario.</td></tr>
+        <tr><td><b>Move to another feature</b></td><td>Its tags, type and linked issues go with it.</td></tr>
+        <tr><td><b>Duplicate</b></td><td>Makes a copy in the feature you choose.</td></tr>
+        <tr><td><b>Change to manual</b> or <b>automated</b></td><td>Adds or removes the tag <code>@MANUAL</code>.</td></tr>
+        <tr><td><b>Unlink from</b> the issue</td><td>Takes it out of this issue. The scenario stays in its feature.</td></tr>
+        <tr><td><b>Linked issues</b></td><td>In the page of the project: links it to more issues, or unlinks it.</td></tr>
+        <tr><td><b>Delete for everyone</b></td><td>Deletes it from the feature and from all its issues.</td></tr>
+      </table></div>
+      <ul class="ticks">
+        <li><b>A scenario can belong to several issues.</b> If somebody changes it in one, it changes in all. The panel says which others have it.</li>
+        <li><b>The link is a tag in the file</b>, with the key of the issue, above the scenario: <code>@ABC-12</code>. If you write it in your own editor and push it, the link shows in Jira. A key above the word Feature or Rule links all the scenarios in it. To unlink those, take the key out of the tags of the feature or the rule.</li>
+        <li><b>If an issue moves to another project</b>, its key changes and the tags keep the old one. Link its scenarios again.</li>
+        <li><b>Two people at once</b>: if somebody has changed the scenario while you were editing it, nothing is overwritten. You see both versions with their differences, and choose one or combine them.</li>
+        <li><b>Emails</b>: when somebody edits a scenario, Jira can tell the reporter, the assignee and the watchers of its issues. A project administrator can turn this off.</li>
+      </ul>
+
+      <h2 id="questions">Questions and Ready</h2>
+      <div class="shot"><a href="img/questions.webp"><img src="img/questions.webp" width="1840" height="900" loading="lazy" alt="The questions of an issue: one is open, one is resolved, and there is a box to write another"></a></div>
+      <p class="caption">The questions of an issue.</p>
+      <ul class="ticks">
+        <li><b>Questions</b>: write what is not clear and press <b>Ask</b>. The question is also added as a comment of the issue. The person who asked, or a project administrator, presses <b>Resolve</b>.</li>
+        <li><b>Ready</b>: press it to say that the issue is clear enough to start. Press it again to take it back. The number next to it opens the list of people who have said so. If you can only read the issue, you see a line such as <b>2 people say it is ready</b>, which opens the same list.</li>
+        <li>While you have an open question of your own in an issue, you cannot say that it is ready. If you had said so, asking takes it back.</li>
+      </ul>
+      <p>An open question can also stop the issue in your workflow. See <a href="#validator">the workflow validator</a>.</p>
+
+      <h2 id="requirements">Requirements: all the features of a project</h2>
+      <div class="shot"><a href="img/scenarios.webp"><img src="img/scenarios.webp" width="1840" height="900" loading="lazy" alt="The list of scenarios of a project, with the feature, issues, type and tags of each one, and the filters on top"></a></div>
+      <p class="caption">Requirements, one scenario per row.</p>
+      <p>Open <b>Scenarios</b> in the menu of the project. <b>Features</b> shows one card per file, and <b>Scenarios</b> one row per scenario.</p>
+      <ul class="ticks">
+        <li><b>Filters</b>: words in the text, tags, last result, automated or manual, linked or not, and component or label of its issues.</li>
+        <li><b>Several at once</b>: in <b>Scenarios</b>, tick some of them to link them to an issue, or to create an issue with them.</li>
+        <li><b>A feature</b>: open it to edit its name, description, tags and background, and to add scenarios. The background has the steps that run before each scenario.</li>
+        <li><b>The whole file</b>: the <b>···</b> menu of the feature edits it as text and downloads it. Use it for things that have no button, such as <code>Rule</code>.</li>
+      </ul>
+
+      <h2 id="coverage">Coverage: which issues have scenarios</h2>
+      <div class="shot"><a href="img/coverage.webp"><img src="img/coverage.webp" width="1840" height="900" loading="lazy" alt="The issues of a project with their status, number of scenarios and results"></a></div>
+      <p class="caption">Coverage of a project.</p>
+      <p>It lists the issues of the project with their number of scenarios and their last results. You can see all of them, only the ones without scenarios, or only the ones that fail. <b>Filter with JQL</b> narrows the list, for example <code>sprint in openSprints() AND type = Story</code>. <b>CSV</b> saves the issues that are loaded. See <a href="#csv">CSV files in Excel</a>.</p>
+
+      <h2 id="git">Connect a Git repository</h2>
+      <p>You do not need Git to use Stepwright. With it, the .feature files live next to the code, and each change in Jira is a commit. It takes two steps, by two people or by one.</p>
+
+      <h3 id="connection">1. A Jira administrator adds a connection</h3>
+      <p>In the settings of Jira, open <b>Apps</b>, <b>Stepwright</b>, <b>Git connections</b>, and press <b>Add connection</b>. The page explains how to create the access token.</p>
+      <div class="shot"><a href="img/connection.webp"><img src="img/connection.webp" width="1840" height="900" loading="lazy" alt="The form to add a Git connection, with the steps to create a GitHub token next to it"></a></div>
+      <p class="caption">Adding a connection to GitHub.</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Service</th><th>Token</th><th>What it needs</th></tr>
+        <tr><td>GitHub</td><td>Fine-grained token of the organization that owns the repositories, only for the repositories you choose</td><td>Contents and Webhooks, read and write</td></tr>
+        <tr><td>GitLab</td><td>Access token of the project, or of the group for several projects. On gitlab.com, project tokens need a paid plan</td><td>Role Maintainer and scope <code>api</code>. With the role Developer you have to create the webhook yourself</td></tr>
+        <tr><td>Bitbucket Cloud</td><td>Access token of the repository. For several, one of the project or the workspace, if your plan has it</td><td>Repositories, write. Webhooks, read and write</td></tr>
+      </table></div>
+      <ul class="ticks">
+        <li>The token is checked before it is saved. It is stored encrypted and is not shown again.</li>
+        <li><b>Who can use it</b>: name the projects that can use the connection. If you add none, no project can use it.</li>
+        <li><b>All projects</b> is a separate choice. With it, whoever administers any project, also one created later, can see the repositories of the token and write to them. In many sites anybody can create a team-managed project and administer it.</li>
+        <li>The administrators of a project that can use it see all the repositories that the token reaches. Give the token only the ones they may see.</li>
+        <li>To change the projects later, press <b>Projects</b> next to the connection. A project that is using it cannot be taken out: disconnect its repository first, in the settings of the project.</li>
+        <li><b>Your own GitLab server</b>: choose <b>Our own server</b> and write its address. It must be reachable from the internet, with https. Jira asks you to approve the address.</li>
+        <li>GitHub Enterprise Server and Bitbucket Data Center are not supported.</li>
+      </ul>
+
+      <h3 id="link">2. A project administrator connects the repository</h3>
+      <ol class="steps">
+        <li>In the settings of the project, open <b>Stepwright</b>, <b>Where scenarios are kept</b>, and press <b>Connect a repository</b>.</li>
+        <li>Choose the connection and the repository. You see only the connections that your project can use. Each Jira project works with one repository.</li>
+        <li>Choose how the changes made in Jira get there (see below).</li>
+        <li>Choose the branch and the folder. You see how many .feature files there are in it. Subfolders count too.</li>
+        <li>If the project already had scenarios in Jira, choose whether to take them to the repository. They go in one commit.</li>
+        <li>Press <b>Connect</b>. The first reading can take a few minutes in a big repository.</li>
+      </ol>
+      <p>If your project cannot use any connection yet, the page shows the ones there are and who added each one. <b>Copy the request</b> copies a text that you can send to that person. A Jira administrator can press <b>Allow in this project</b> right there.</p>
+      <div class="shot"><a href="img/repository.webp"><img src="img/repository.webp" width="1840" height="900" loading="lazy" alt="Connecting a repository: the connection, the repository, and the choice between one branch and a branch per issue"></a></div>
+      <p class="caption">Connecting a repository to a project.</p>
+      <div class="scroll"><table class="data">
+        <tr><th>Changes made in Jira</th><th>What happens</th></tr>
+        <tr><td><b>Straight to the branch</b></td><td>Each change is a commit in the branch you chose. If the branch is protected, the token must be allowed to write to it.</td></tr>
+        <tr><td><b>A branch per issue</b></td><td>The first change in an issue creates a branch for it, with the key and the summary of the issue in its name. You review it and merge it as always. In this case changes are made from the issue, and the page of the project shows what is already in the main branch. To change the description or the background of a feature, press the pencil next to its name in the issue. It is saved in the branch of that issue. The name and the tags of a feature are changed in the repository.</td></tr>
+      </table></div>
+      <p>If the token cannot create the webhook, the page gives you its address and its secret, and says where to put them. Until the webhook exists, Jira may not show new commits until somebody reads the repository again.</p>
+
+      <h2 id="working">Working with Git</h2>
+      <ul class="ticks">
+        <li><b>From Jira to Git</b>: the commit has the name of the person as its author, and a message such as "Updating scenario: Paying with an expired card". Only the lines of that scenario change. Comments and format stay as they are.</li>
+        <li><b>From Git to Jira</b>: a push to the branch updates Jira. You can also press <b>Read everything again</b> in <b>Repository</b>, for example after a forced push.</li>
+        <li><b>Files with a mistake</b> are listed in <b>Repository</b>, with the line. Of their scenarios, Stepwright shows what it can read, marked as <b>File with an error</b>. They cannot be changed in Jira until somebody fixes the file.</li>
+        <li><b>Files</b> have to be saved as UTF-8, and can have up to 200 KB each.</li>
+        <li><b>To stop using Git</b>, or to change the repository, the branch or the folder, press <b>Disconnect</b> in the settings of the project. Choose <b>Keep a copy in Jira</b> to go on with the scenarios as they are now. With <b>Do not keep a copy</b>, the project goes back to the scenarios it had in Jira before you connected the repository, or to none if it had none. Nothing is deleted in the repository.</li>
+        <li><b>Tokens expire.</b> Note the date when you create one. To change it, a Jira administrator opens <b>Apps</b>, <b>Stepwright</b>, <b>Git connections</b> in the settings of Jira, and presses <b>Replace token</b>. The projects stay connected. The new token has to see all the repositories that they use. If it does not, the old one is kept.</li>
+      </ul>
+      <div class="shot"><a href="img/feature.webp"><img src="img/feature.webp" width="1840" height="900" loading="lazy" alt="A feature kept in a repository: the link to its file, the results of its scenarios and their steps"></a></div>
+      <p class="caption">A feature of a project that uses a branch per issue.</p>
+
+      <h2 id="results">Send test results from your build</h2>
+      <p>Stepwright does not run tests. Your build runs them and sends the report, and each scenario shows how it went.</p>
+      <ol class="steps">
+        <li>In the settings of the project, open <b>Stepwright</b>, <b>Test reports</b>. Write a name for the key and press <b>Create key</b>. If it asks what the key is for, choose <b>Send results</b>. Copy it now, because it is not shown again.</li>
+        <li>Save the key as a secret of your build. The page says where.</li>
+        <li>Copy the lines for your build and put them after the tests. There are lines for GitHub Actions, GitLab CI, Jenkins, CircleCI, Bitbucket Pipelines and Azure Pipelines, and a command for any other.</li>
+        <li>Change <code>cucumber.json</code> if your report has another name.</li>
+      </ol>
+      <div class="shot"><a href="img/reports.webp"><img src="img/reports.webp" width="1840" height="900" loading="lazy" alt="The lines to add to GitHub Actions to send the test results, with tabs for other services"></a></div>
+      <p class="caption">What to add to a build in GitHub Actions.</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Report</th><th>Where it comes from</th></tr>
+        <tr><td>Cucumber JSON</td><td>Cucumber for Java, JavaScript, Ruby and others</td></tr>
+        <tr><td>behave JSON</td><td>behave, for Python</td></tr>
+        <tr><td>LivingDoc JSON</td><td>SpecFlow and Reqnroll. Send <code>TestExecution.json</code>, or the <code>FeatureData.json</code> made with <code>-t TestExecution.json</code></td></tr>
+        <tr><td>JUnit XML</td><td>Tools that write JUnit reports with the name of the feature as the class. The steps are not in these reports. If the file is cut, nothing of it is saved and the answer says so.</td></tr>
+      </table></div>
+      <p>The report goes with some values next to it. The lines you copy already have them:</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Header</th><th>What it is</th></tr>
+        <tr><td><code>X-API-KEY</code></td><td>A key of the project, of the kind <b>Send results</b>.</td></tr>
+        <tr><td><code>X-COMMIT-ID</code></td><td>The commit that was tested, with its 40 characters.</td></tr>
+        <tr><td><code>X-BUILD-ID</code>, <code>X-BUILD-URL</code></td><td>Number and address of the build, for the link you see in Jira. Optional.</td></tr>
+        <tr><td><code>X-PARAM</code></td><td>What makes this run different, for example <code>System=Windows, Browser=Firefox</code>. Optional, and not in the lines you copy. Send one report for each combination, and each scenario shows them all. A commit can have up to 60.</td></tr>
+      </table></div>
+      <div class="shot"><a href="img/result.webp"><img src="img/result.webp" width="1840" height="900" loading="lazy" alt="The result of a scenario on two systems and two versions of Node, with the step that failed and its error"></a></div>
+      <p class="caption">The result of a scenario. Press the icon next to its name to see it.</p>
+      <ul class="ticks">
+        <li><b>How a result finds its scenario</b>: by the path of the file, the name of the scenario and, with Git, the commit. Send the commit that was tested.</li>
+        <li><b>With Git</b>, you see the results of the newest commit that has a report. If there are newer commits without one, it says so.</li>
+        <li><b>Without Git</b>, the last report counts. The page has another command that downloads the scenarios to your build before the tests, without the manual ones. It needs a key of its own: create it with <b>Download scenarios</b> and save it as <code>STEPWRIGHT_DOWNLOAD_KEY</code>.</li>
+        <li><b>The answer</b> that your build gets says how many features and scenarios were found, and why the rest were not. If results do not show in Jira, read it first.</li>
+        <li><b>Retries</b>: if your tool runs again a scenario that failed, the last attempt counts in Cucumber JSON and behave JSON. In JUnit and LivingDoc, if a scenario comes several times, the worst result counts.</li>
+        <li><b>Several reports of one commit</b>: they add up. If a build sends its features in parts, or runs again only what failed, what the new report does not mention keeps its result.</li>
+        <li>A scenario that stops half way, with steps that have no result, shows as pending. A report with nothing of the project changes nothing, and the answer says why.</li>
+        <li>The last 40 commits with results are kept. Error texts are cut at 2,000 characters.</li>
+      </ul>
+
+      <h2 id="sessions">Test sessions</h2>
+      <p>A test session is a set time to explore something and take notes, without a script.</p>
+      <ol class="steps">
+        <li>In an issue, open <b>Test sessions</b> and press <b>Plan a session</b>. You can also do it in the page of the project, where you choose the issue.</li>
+        <li>Say what is tested, what you want to find out, how long it should take and who does it.</li>
+        <li>Press <b>Start</b>. The clock runs. <b>Pause</b> stops it, and you can still write notes.</li>
+        <li>Write notes. Mark each one, if you want, as a problem, question, idea, surprise, good thing or concern. You can paste a screenshot or attach files of up to 20 MB each.</li>
+        <li>If you find a defect, press <b>Report a defect</b>. It creates an issue, linked to the one you are testing. In the defect, <b>Found while testing</b> says where it comes from.</li>
+        <li>Press <b>End session</b> and say how it went: what was tested, how much was covered, and a summary.</li>
+      </ol>
+      <div class="shot"><a href="img/session.webp"><img src="img/session.webp" width="1840" height="900" loading="lazy" alt="A paused test session, with its clock, the box to write a note, the button to report a defect and the notes"></a></div>
+      <p class="caption">A session that is paused.</p>
+      <ul class="ticks">
+        <li>Only the person who wrote a note can edit or delete it, and only until the session ends.</li>
+        <li>Files are attached to the Jira issue. If you delete the note or the session, the files and the defects stay in Jira.</li>
+        <li>The page of the project lists all the sessions, by state or by sprint, and you can see only the ones of one sprint. The sprint is the one of the issue. The <b>···</b> menu of a session copies its link or downloads it as text.</li>
+      </ul>
+
+      <h2 id="jira">JQL, workflows and dashboards</h2>
+      <h3>JQL</h3>
+      <p>You can use these fields in the search of Jira and in filters:</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Field</th><th>What it is</th><th>Example</th></tr>
+        <tr><td><code>linkedScenarios</code></td><td>Number of scenarios of the issue</td><td><code>linkedScenarios &gt; 0</code></td></tr>
+        <tr><td><code>openQuestions</code></td><td>Questions that are not resolved</td><td><code>openQuestions &gt; 0</code></td></tr>
+        <tr><td><code>readyVotes</code></td><td>People who say it is ready</td><td><code>readyVotes &gt;= 2</code></td></tr>
+        <tr><td><code>testSessions</code></td><td>Test sessions of the issue</td><td><code>testSessions &gt; 0</code></td></tr>
+        <tr><td><code>openTestSessions</code></td><td>Sessions that are not finished</td><td><code>openTestSessions &gt; 0</code></td></tr>
+        <tr><td><code>defectFoundIn</code></td><td>In a defect, the issue where it was found</td><td><code>defectFoundIn = "ABC-12"</code></td></tr>
+        <tr><td><code>defectSession</code></td><td>In a defect, the test session where it was found. It is the last part of the link that the session copies</td><td><code>defectSession IS NOT EMPTY</code></td></tr>
+        <tr><td><code>defectSprint</code></td><td>In a defect, the number of the sprint that was active when it was found</td><td><code>defectSprint = 14</code></td></tr>
+      </table></div>
+      <p>An issue that has never had a scenario has no number. To find those, use <a href="#coverage">Coverage</a>, <b>Without scenarios</b>.</p>
+      <h3 id="validator">Stop an issue that has open questions</h3>
+      <p>Edit the workflow of the project and add the validator <b>No open questions</b> to a transition. If the issue has an open question, Jira does not let it through and says why.</p>
+      <h3>Dashboard</h3>
+      <p>Add <b>Scenarios of a project</b> to a dashboard and choose the project. It is a gadget for the classic dashboards and a widget for the new ones. It shows how many automated scenarios pass, fail or have no result, and the features that fail.</p>
+
+      <h2 id="settings">Project settings</h2>
+      <p>In <b>General</b>, besides turning things on and off:</p>
+      <div class="scroll"><table class="data">
+        <tr><th>Setting</th><th>What it does</th></tr>
+        <tr><td><b>Language of the scenarios</b></td><td>The keywords: Given, Dado, Angenommen… A file can use another language with the line <code># language: es</code>. All the languages of Gherkin are there.</td></tr>
+        <tr><td><b>New scenarios are</b></td><td>Automated or manual when you create them.</td></tr>
+        <tr><td><b>Tell people who follow an issue</b></td><td>The emails when somebody changes a scenario.</td></tr>
+        <tr><td><b>State of the issue as a tag</b></td><td>Which tag each status puts in the scenarios of the issue: <code>@OPEN</code>, <code>@WIP</code>, <code>@COMPLETED</code> or none. With it, a build can run only what is finished.</td></tr>
+        <tr><td><b>Types of issue with the panel</b></td><td>Leave out the ones that do not need scenarios.</td></tr>
+        <tr><td><b>Link between a defect and the issue being tested</b></td><td>The type of link that is created when you report a defect in a test session.</td></tr>
+      </table></div>
+      <h3 id="states">The tags with the state</h3>
+      <p>If a scenario belongs to several issues, it takes the state of the one that is furthest behind. A scenario that is written in Jira without an issue gets <code>@ORPHAN</code>. When an issue changes its status and the scenarios are kept in Jira, the tag changes by itself. In Git it changes the next time that somebody edits the scenario, because Stepwright does not make commits that nobody asked for. A scenario that came from Git without one of these tags does not get it until somebody links it in Jira. In small letters, such as <code>@wip</code>, a tag is yours and Stepwright leaves it alone. With a branch per issue, these tags are not used.</p>
+
+      <h2 id="export">Export</h2>
+      <p>In the settings of the project, <b>Export</b> saves a zip with all the .feature files. Any Cucumber tool can read them. You choose whether to include the manual scenarios. It also works without a licence.</p>
+      <p>Coverage can be saved as CSV. Test sessions can be saved as CSV, or one by one as text.</p>
+      <h3 id="csv">CSV files in Excel</h3>
+      <p>The file follows the language you use in Atlassian: its headings, and a semicolon or a comma between columns. If your Excel is in another language, everything can fall in the first column. This happens, for example, with Atlassian in English and Excel in German or Spanish. Then open an empty workbook in Excel, choose <b>Data</b>, <b>From Text/CSV</b>, and pick the file.</p>
+
+      <h2 id="permissions">Who can do what</h2>
+      <div class="scroll"><table class="data">
+        <tr><th>Who</th><th>What</th></tr>
+        <tr><td>Whoever can see an issue</td><td>Reads its scenarios, questions, results and test sessions, and who has said Ready.</td></tr>
+        <tr><td>Whoever can see the project</td><td>Reads all its scenarios in the page of the project, also the ones of an issue that they cannot see.</td></tr>
+        <tr><td>Whoever can edit issues in the project</td><td>Writes, links, moves and deletes scenarios, says Ready, and runs test sessions. With permission to comment, asks questions.</td></tr>
+        <tr><td>Project administrators</td><td>Change the settings, connect a repository with a connection that the project can use, create keys for builds, import and export.</td></tr>
+        <tr><td>Jira administrators</td><td>Add and remove Git connections, change their tokens, say which projects can use each one, and open the page to move from Behave Pro.</td></tr>
+      </table></div>
+      <p>Stepwright asks Jira for these permissions each time.</p>
+
+      <h2 id="licence">Without a licence</h2>
+      <p>If the subscription or the trial ends, people can still read everything, and project administrators can still export. Nobody can create or change anything: the panels and the page of the project do not show the buttons to write, and the reports of the builds are not accepted. Nothing is deleted. With a licence again, everything works as before.</p>
+
+      <h2 id="problems">When something does not work</h2>
+      <div class="scroll"><table class="data">
+        <tr><th>What you see</th><th>What to do</th></tr>
+        <tr><td>There is no panel in the issues</td><td>Check that scenarios are on in the settings of the project, and that the type of issue is not left out. Then see <a href="#start">Turn it on in a project</a>.</td></tr>
+        <tr><td><b>The Git host rejects the access token</b></td><td>It has expired or somebody has revoked it. A Jira administrator creates another one and presses <b>Replace token</b>. See "Tokens expire" in <a href="#working">Working with Git</a>.</td></tr>
+        <tr><td><b>This project cannot use any Git connection yet</b></td><td>A Jira administrator has to allow it. See <a href="#link">how to ask for it</a>.</td></tr>
+        <tr><td><b>The branch is protected</b></td><td>Allow the token to write to it, or disconnect and connect again with a branch per issue.</td></tr>
+        <tr><td>A push does not show in Jira</td><td>Look at <b>Repository</b>. If the webhook is missing, create it. If the file has a mistake, fix it. You can also press <b>Read everything again</b>.</td></tr>
+        <tr><td>A scenario does not show in its issue</td><td>Check that the file has the key of the issue as a tag above the scenario, and that the file is in the folder of the project.</td></tr>
+        <tr><td><b>No result yet</b> after a build</td><td>Read the answer that your build got, in its log. It says which files or scenarios were not found.</td></tr>
+        <tr><td>The build gets 401</td><td>The key is wrong or was revoked, or scenarios are off in the project.</td></tr>
+        <tr><td>The build gets 403</td><td>The key is for the other thing. One kind only sends results, and the other only downloads scenarios.</td></tr>
+        <tr><td>The build gets 402</td><td>There is no active licence.</td></tr>
+        <tr><td><b>The Git host is limiting requests</b></td><td>Wait some minutes. What you wrote is still there.</td></tr>
+      </table></div>
+      <p>For anything else, <a href="./#support">write to us</a> and say what you did and what you saw. We reply within two business days. Do not send tokens, keys or confidential content.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap narrow">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>

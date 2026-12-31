@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Querylane privacy policy</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+    .scroll { overflow-x: auto; }
+    .scroll.wide table { min-width: 560px; }
+    main.narrow h2 { margin-top: 38px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap narrow">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Querylane</a>
+      <nav><a href="help.html">User guide</a><a href="terms.html">Terms</a></nav>
+    </div>
+  </header>
+  <main class="wrap narrow legal">
+    <section>
+      <h1>Privacy policy</h1>
+      <p class="small">Querylane for Confluence Cloud. Last updated: 31 December 2026.</p>
+
+      <h2>Who we are</h2>
+      <p>Querylane is made by LionRoar, Calle Díaz Bravo 16, 31500 Tudela, Navarra, Spain. Contact: <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a>. In this policy, "we" means LionRoar.</p>
+
+      <h2>The short version</h2>
+      <p>Querylane runs on Atlassian Forge, inside Atlassian. We have no servers and no database of our own, and the app sends nothing outside Atlassian. It stores saved searches, a record of the pages whose macros were moved, and Atlassian account IDs. It does not store email addresses, page content or results. There are no cookies, analytics or tracking.</p>
+
+      <h2>What the app reads and writes</h2>
+      <p>Everything is asked of Confluence with the permissions of the person using the app.</p>
+      <div class="scroll wide"><table class="data">
+        <tr><th>Data</th><th>What Querylane does with it</th><th>Where it is kept</th></tr>
+        <tr><td>Search results: titles, spaces, people, dates, labels and excerpts</td><td>Shows them, and puts them in a CSV file, the clipboard or a PDF or Word export when you ask.</td><td>Not stored.</td></tr>
+        <tr><td>Names of people, spaces, pages and labels</td><td>Suggests them while you write a query.</td><td>Not stored.</td></tr>
+        <tr><td>Pages with the CQL Query macro of CQL Search</td><td>Reads them when you open "Move from CQL Search", and saves the ones you choose with the new macro.</td><td>In Confluence. The app keeps no copy.</td></tr>
+        <tr><td>Record of moved pages: page number and type, date, number of macros, version numbers before and after, whether the save is still to be confirmed, and the date it was undone</td><td>Lists what was moved and makes Undo possible.</td><td>Forge storage.</td></tr>
+        <tr><td>Saved searches: name, query, columns, results per page, whether it is shared, date, and the account ID of the person who saved it</td><td>Shows them again. Everybody on the site can see the name and the query of a shared search.</td><td>Forge storage.</td></tr>
+        <tr><td>Atlassian account IDs of people who save a search, or who are named by ID in the query of a saved search</td><td>Reported to Atlassian once a week, as Atlassian requires, to learn which accounts have been closed.</td><td>Forge storage.</td></tr>
+        <tr><td>Settings of the macro</td><td>Shows the results on the page.</td><td>In the page, in Confluence.</td></tr>
+        <tr><td>Your last 12 searches, columns, results per page, and whether the builder is open</td><td>Remembers them for you.</td><td>Your browser's local storage.</td></tr>
+      </table></div>
+      <p>When Atlassian says that an account has been closed, the app deletes that person's private searches, removes their ID from the searches they shared, and removes it from the queries of other people.</p>
+      <p>The Confluence permissions the app asks for are: search (search:confluence), find people by name (read:content-details:confluence), read pages (read:page:confluence), write pages (write:page:confluence), app storage (storage:app) and the weekly report of account IDs (report:personal-data). Pages are written only when you move macros or undo it.</p>
+
+      <h2>Logs</h2>
+      <p>When a request fails, the app writes a line in the Forge logs with the kind of request, its path without parameters, the answer code and Atlassian's number for that request, or the kind of error and the place in the code. If the page of a macro cannot be moved, it also writes the number of the page. It does not write queries, titles, content or people. Atlassian keeps those logs under its own rules.</p>
+
+      <h2 id="security">Security</h2>
+      <ul class="ticks">
+        <li>The app is hosted by Atlassian on Forge. It has no servers, passwords or keys of its own.</li>
+        <li>It has no permission to contact any address outside Atlassian.</li>
+        <li>Atlassian encrypts the data in Forge storage and keeps it apart for each site.</li>
+        <li>To report a security problem, write to <a href="mailto:armaisdiaz@gmail.com">armaisdiaz@gmail.com</a> with "Security" in the subject. We reply within two business days.</li>
+      </ul>
+
+      <h2>Where the data is</h2>
+      <p>Forge storage follows the data residency of your Confluence. Atlassian explains it in <a href="https://developer.atlassian.com/platform/forge/data-residency/">Forge data residency</a>.</p>
+
+      <h2>Payments</h2>
+      <p>Subscriptions are sold and billed by Atlassian. We never see your payment details. Atlassian may share details of the customer with us as part of its Marketplace reporting. We use them only to provide support and to meet our tax and accounting duties.</p>
+
+      <h2>Third parties</h2>
+      <ul class="ticks">
+        <li><b>Atlassian</b>: hosts the app, its storage and its logs, and does the billing. See the <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian privacy policy</a>.</li>
+        <li><b>GitHub Pages</b> (GitHub, Inc.): hosts this website. GitHub may log the IP address of visitors for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+      </ul>
+      <p>We do not sell data or share it with anybody else.</p>
+
+      <h2>Email</h2>
+      <p>If you write to us, we use your email address and message only to answer you, and we keep them while we need them for that support request. We do not send newsletters or marketing.</p>
+
+      <h2>Uninstalling</h2>
+      <p>Your pages stay in Confluence. Atlassian keeps the data in Forge storage for 28 days after the app is uninstalled and then destroys it. If you want your saved searches deleted earlier, delete them in the app before you uninstall it.</p>
+
+      <h2>Your rights</h2>
+      <p>Your organization decides who uses Confluence and what is written in it. For the data in the app, we act on its behalf. Under the GDPR you can ask to access, correct or delete personal data, or object to its use, by writing to the email above. You can also complain to the Spanish data protection authority (Agencia Española de Protección de Datos, <a href="https://www.aepd.es">www.aepd.es</a>).</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we will update this page and its date. If the app ever starts sending data outside Atlassian, we will say so here before it does.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap narrow">
+      <span>© 2026 LionRoar · Tudela, Spain</span>
+      <span><a href="help.html">User guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>
